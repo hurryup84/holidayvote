@@ -28,11 +28,10 @@ Read `README.md` (code map, rules) and `concept/README.md` before changing anyth
 - **en-US/** — 12 files: English locale, light + dark mode, 6 key scenes
 - Scenes: 0-vacations, 2-houses, 3-map, 4-people, 5-detail, 6-settings
 
-### `tests/e2e/store-screenshots.spec.ts` ⚠️ **NEEDS DATA SETUP**
-- Runs with: `STORE_SCREENSHOTS=1 npm run screenshots:store`
-- Generates App Store / Play screenshots for iOS devices using real demo photos from `assets/demo-photos/`
-- **Currently times out** — needs a vacation seeded before the screenshot loop
-- **Fix**: add vacancy creation logic at test start, or reduce device count to 2 iPhones
+### `tests/e2e/store-screenshots.spec.ts` ✅ **PASSING**
+- Runs with: `STORE_SCREENSHOTS=1 npm run screenshots:store --workers=2`
+- Generates App Store / Play screenshots matching dining_table's structure: iPhone 6.9", iPhone Duo, iPad 13" (iOS) + 1080×1920 phone (Android), 5 scenes × 2 locales per device — 30 iOS + 8 Android files.
+- Scenes: 2-houses, 3-map, 4-people, 5-detail, 6-settings (empty 0-vacations dropped; light/dark collapsed to light).
 
 ## Commands
 
@@ -40,11 +39,12 @@ Read `README.md` (code map, rules) and `concept/README.md` before changing anyth
 |---|---|
 | `npm run dev` | App in the browser at http://localhost:5183 (database: sql.js, saved in IndexedDB) |
 | `npm run screenshots` | SCREENSHOTS=./screenshots playwright test screenshots ✅ **Passing** — generates 32 screenshots in `./screenshots/` |
-| `npm run screenshots:store` | STORE_SCREENSHOTS=1 playwright test store-screenshots --workers=2 ⚠️ **Needs data setup** |
+| `npm run screenshots:store` | STORE_SCREENSHOTS=1 playwright test store-screenshots --workers=2 ✅ **Passing** — 8 tests, ~2 min |
 | `npm run test:e2e` | End-to-end test in Chrome (Playwright, without Supabase) |
 
 ### App Store Screenshots Structure
-- `ios/fastlane/screenshots/de-DE/` — 12 files (German, light + dark, 6 scenes)
-- `ios/fastlane/screenshots/en-US/` — 12 files (English, light + dark, 6 scenes)
+- `ios/fastlane/screenshots/de-DE/` — 15 files (iPhone 6.9", Duo, iPad 13", 5 scenes each)
+- `ios/fastlane/screenshots/en-US/` — 15 files (iPhone 6.9", Duo, iPad 13", 5 scenes each)
+- `android/fastlane/metadata/android/*/images/phoneScreenshots/` — 4 files per locale (1080×1920)
 
-**Key scenes copied:** 0-vacations, 2-houses, 3-map, 4-people, 5-detail, 6-settings
+**Key scenes:** 2-houses, 3-map, 4-people, 5-detail, 6-settings

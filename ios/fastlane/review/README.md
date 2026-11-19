@@ -31,7 +31,7 @@ The reviewer has one device, so they join a prepared vacation to test sharing, r
    `demo_recovery_code.txt` (gitignored – it's a key to that account). With it the demo account can be
    taken over on another device if the simulator is reset.
 
-Current: **TODO** – code ……, vacation "Review trip", owner "Demo" (device: ……).
+Current: **TODO** – code 9QTFAD, vacation "Review Vacation", owner "Demo" (device: ……).
 
 Before every submission check that the review trip still has its houses (a reviewer may delete
 some) and that the code still works. Reports from reviewers arrive like any other report.

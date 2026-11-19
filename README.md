@@ -43,6 +43,9 @@ Without `.env.local` the app runs fully local (no sharing). Supabase setup: [sup
 | `npm run supabase:setup` | One-time: create the Supabase project, migrations, auth config, `.env.local` |
 | `npm run supabase:bundle` | Refresh `supabase/setup_all.sql` (all migrations in one file) |
 | `npm run release:test` | Test release: iOS → TestFlight and Android → internal testing |
+| `npm run screenshots` | Main screens in light / dark, DE / EN with demo data → `./screenshots` |
+| `npm run screenshots:store` | Store screenshots DE / EN with real food photos (`assets/demo-photos/`) → `ios/fastlane/screenshots/` (iPhone 6.9", iPhone Duo, iPad 13") and `android/fastlane/metadata/android/*/images/phoneScreenshots/` |
+
 
 ## Test release (both stores, one command)
 
