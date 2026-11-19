@@ -8,18 +8,21 @@ const housePhotos: Record<string, { title: string | null; site: string | null; p
 };
 
 /** Demo vacation (debug page, screenshots). Links of real-looking pages; previews load live. */
-export async function seedDemo(repos: Repos): Promise<string> {
+export async function seedDemo(repos: Repos, locale: string = 'de-DE'): Promise<string> {
+  const en = locale.startsWith('en');
   const id = await repos.vacations.create({
-    name: 'Sommer an der Ostsee',
+    name: en ? 'Summer on the Baltic Sea' : 'Sommer an der Ostsee',
     destination: 'Rügen',
     startDate: '2027-07-10',
     endDate: '2027-07-24',
-    description: '2 Familien, 4 Erwachsene, 3 Kinder. Gern mit Garten und nah am Strand.',
+    description: en
+      ? '2 families, 4 adults, 3 children. Preferably with a garden and close to the beach.'
+      : '2 Familien, 4 Erwachsene, 3 Kinder. Gern mit Garten und nah am Strand.',
   });
   const houses = [
-    { url: 'https://www.novasol.de/ferienhaus/beispiel-1', title: 'Reetdachhaus mit Sauna', price: 2450, bedrooms: 4, beds: 8, bathrooms: 2, hasPool: false, avatar: 'beach', address: 'Malmö, Schweden', lat: 55.6050, lng: 13.0038 },
-    { url: 'https://www.airbnb.de/rooms/beispiel-2', title: 'Strandvilla Seeblick', price: 3100, bedrooms: 5, beds: 9, bathrooms: 3, hasPool: true, avatar: 'villa', address: 'Sellin, Rügen' , lat: 54.3753, lng: 13.6957 },
-    { url: 'https://www.fewo-direkt.de/ferienwohnung/beispiel-3', title: 'Kapitänshaus am Bodden', price: 1980, bedrooms: 3, beds: 7, bathrooms: 1, hasPool: false, avatar: 'boat', address: 'Gingst, Rügen' },
+    { url: 'https://www.novasol.de/ferienhaus/beispiel-1', title: en ? 'Thatched cottage with sauna' : 'Reetdachhaus mit Sauna', price: 2450, bedrooms: 4, beds: 8, bathrooms: 2, hasPool: false, avatar: 'beach', address: en ? 'Malmö, Sweden' : 'Malmö, Schweden', lat: 55.6050, lng: 13.0038 },
+    { url: 'https://www.airbnb.de/rooms/beispiel-2', title: en ? 'Beach villa with sea view' : 'Strandvilla Seeblick', price: 3100, bedrooms: 5, beds: 9, bathrooms: 3, hasPool: true, avatar: 'villa', address: 'Sellin, Rügen' , lat: 54.3753, lng: 13.6957 },
+    { url: 'https://www.fewo-direkt.de/ferienwohnung/beispiel-3', title: en ? "Captain's house on the lagoon" : 'Kapitänshaus am Bodden', price: 1980, bedrooms: 3, beds: 7, bathrooms: 1, hasPool: false, avatar: 'boat', address: 'Gingst, Rügen' },
   ];
   const ids: string[] = [];
   for (const h of houses) {
@@ -30,7 +33,7 @@ export async function seedDemo(repos: Repos): Promise<string> {
   await repos.votes.set(id, ids[0], 5);
   await repos.votes.set(id, ids[1], 3);
   await repos.votes.setFavorite(id, ids[0]);
-  await repos.comments.add(id, ids[0], 'Sauna und Garten – perfekt für die Kinder!', 5);
+  await repos.comments.add(id, ids[0], en ? 'Sauna and garden – perfect for the kids!' : 'Sauna und Garten – perfekt für die Kinder!', 5);
   // Owner's home location (Hamburg, Germany) – used for "distance from home" on the map.
   await repos.kv.set('home_location', JSON.stringify({ lat: 53.5511, lng: 9.9937, label: 'Hamburg' }));
   return id;

@@ -12,7 +12,8 @@ export async function completeOnboarding(page: Page) {
 }
 
 /** Opens the Debug page and seeds the demo vacation (houses + votes + comment). */
-export async function seedDemoVacation(page: Page) {
+export async function seedDemoVacation(page: Page, locale: string = 'de-DE') {
+  await page.evaluate((lang: string) => { document.documentElement.lang = lang; }, locale);
   await page.locator('ion-tab-button[tab="settings"]').click();
   await page.locator('ion-item', { hasText: 'Debug' }).click();
   await page.waitForTimeout(800);

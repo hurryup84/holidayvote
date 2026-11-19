@@ -23,7 +23,7 @@ for (const scheme of ['light', 'dark'] as const) {
       await shoot(page, out, scheme, locale, '0-debug');
 
       // Seed demo vacation (only on this Debug page), then navigate through key UI scenes
-      await seedDemoVacation(page);
+      await seedDemoVacation(page, locale);
       await page.goto('/vacations');
       await page.waitForTimeout(800);
       await shoot(page, out, scheme, locale, '1-vacations');

@@ -35,7 +35,7 @@ export function DebugPage() {
           </IonItem>
         </IonList>
         <IonList inset>
-          <IonItem button onClick={() => void seedDemo(repos).then(() => say('Demo vacation created'))}>
+          <IonItem button onClick={() => void seedDemo(repos, document.documentElement.lang).then(() => say('Demo vacation created'))}>
             <IonLabel>Seed demo vacation</IonLabel>
           </IonItem>
           <IonItem button onClick={() => void account.syncNow().then(() => say('Synced'))}>

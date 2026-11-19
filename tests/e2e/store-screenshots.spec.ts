@@ -1,5 +1,5 @@
 import { test, type Page } from '@playwright/test';
-import { completeOnboarding, seedDemoVacation, shoot } from './screenshotFlow';
+import { completeOnboarding, seedDemoVacation } from './screenshotFlow';
 
 /**
  * App Store / Play screenshots with the demo data and real holiday home photos (assets/demo-photos/).
@@ -17,14 +17,14 @@ test.setTimeout(120_000);
 
 const DEVICES = [
   // iPhone 6.9" (1320 × 2868 @ 3x): 440 × 956 CSS px
-  { prefix: 'iphone69', viewport: { width: 440, height: 956 }, scale: 3 },
+  { prefix: 'iphone69', viewport: { width: 440, height: 956 }, scale: 3, android: false },
   // iPhone Duo unfolded (2007 × 2853 @ 3x): 669 × 951 CSS px
-  { prefix: 'iphoneduo', viewport: { width: 669, height: 951 }, scale: 3 },
+  { prefix: 'iphoneduo', viewport: { width: 669, height: 951 }, scale: 3, android: false },
   // iPad 13" (2064 × 2752 @ 2x): 1032 × 1376 CSS px
-  { prefix: 'ipad13', viewport: { width: 1032, height: 1376 }, scale: 2 },
+  { prefix: 'ipad13', viewport: { width: 1032, height: 1376 }, scale: 2, android: false },
   // Google Play phone screenshot size: 1080 × 1920 (9:16)
   { prefix: 'phone', viewport: { width: 360, height: 640 }, scale: 3, android: true },
-] as const;
+] as { prefix: string; viewport: { width: number; height: number }; scale: number; android: boolean }[];
 
 async function goToHouses(page: Page) {
   await page.locator('.vacation-card').first().click();
@@ -75,7 +75,7 @@ for (const locale of ['de-DE', 'en-US'] as const) {
 
       await page.goto('/');
       await completeOnboarding(page);
-      await seedDemoVacation(page);
+      await seedDemoVacation(page, locale);
       // Reload so the home_location written by seedDemo is read into the app context on boot.
       // Without this, `home` stays null in React because it's only read once at app start.
       await page.reload();
