@@ -359,8 +359,6 @@
     "deleting": "Deleting …",
     "notifications": "Notifications",
     "notificationsOn": "Notifications on",
-    "notificationsHint": "Whether you get new holiday homes in your vacations by push. Off = off everywhere, for all vacations.",
-    "notificationsPerVacation": "Per vacation",
-    "notificationsPerVacationHint": "Switch individual vacations on or off here."
+    "notificationsHint": "Whether you get new holiday homes in your vacations by push. Off = off everywhere, for all vacations."
   }
 }
