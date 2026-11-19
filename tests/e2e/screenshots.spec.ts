@@ -34,8 +34,8 @@ for (const scheme of ['light', 'dark'] as const) {
       await page.locator('ion-segment-button').filter({ hasText: /Karte|Map/ }).click();
       await page.waitForTimeout(1200);
       await shoot(page, out, scheme, locale, '3-map');
-      // People tab
-      await page.locator('ion-segment-button').filter({ hasText: /Personen|People/ }).click();
+      // More tab (contains the people section)
+      await page.locator('ion-segment-button').filter({ hasText: /und mehr|and more/ }).click();
       await page.waitForTimeout(800);
       await shoot(page, out, scheme, locale, '4-people');
       // Houses tab + detail
