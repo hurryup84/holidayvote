@@ -63,6 +63,7 @@ export class AccountError extends Error {
       | 'failed'
       | 'terms_required'
       | 'blocked'
+      | 'not_owner'
       | 'captcha'
       | 'captcha_cancelled',
     msg?: string,
@@ -282,7 +283,7 @@ export class AccountService {
     await this.waitForUploads();
     const { data, error } = await supabase().rpc('create_invite', { p_vacation: vacationId });
     if (error) {
-      const known = (['terms_required', 'blocked'] as const).find((c) => error.message.includes(c));
+      const known = (['terms_required', 'blocked', 'not_owner'] as const).find((c) => error.message.includes(c));
       throw new AccountError(known ?? 'failed', error.message);
     }
     const r = data as { code: string; expires_at: string };

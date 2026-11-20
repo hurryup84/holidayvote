@@ -37,8 +37,8 @@ async function goToMap(page: Page) {
 }
 
 async function goToPeople(page: Page) {
-  // The third segment is "More" (und mehr / and more), which holds the people section.
-  await page.locator('ion-segment-button').filter({ hasText: /und mehr|and more/ }).click();
+  // The people are shown as chips above the houses.
+  await page.locator('ion-segment-button').filter({ hasText: /Häuser|Houses/ }).click();
   await page.waitForTimeout(800);
 }
 
@@ -90,7 +90,7 @@ for (const locale of ['de-DE', 'en-US'] as const) {
       await goToMap(page);
       await page.waitForTimeout(1500);
       await shot('3-map');
-      // People (lives on the More tab)
+      // People (chips above the houses)
       await goToPeople(page);
       await shot('4-people');
       // Detail: back to houses then open first property

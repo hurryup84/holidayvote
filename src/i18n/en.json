@@ -87,6 +87,7 @@
   "vacation": {
     "new": "New vacation",
     "edit": "Edit vacation",
+    "menu": "Vacation options",
     "name": "Name",
     "namePlaceholder": "e.g. Summer 2027",
     "destination": "Destination",
@@ -101,11 +102,8 @@
     "nights_other": "{{count}} nights",
     "tabs": {
       "houses": "Houses",
-      "map": "Map",
-      "people": "People",
-      "more": "and more"
+      "map": "Map"
     },
-    "settings": "Settings",
     "emptyTitle": "No houses yet",
     "emptyText": "Paste the link to a holiday home – and invite the others so everyone can rate.",
     "unrated_one": "You haven't rated {{count}} house yet.",
@@ -251,12 +249,12 @@
   },
   "sharing": {
     "yourName": "Your name",
+    "yourNameHint": "Shown to others in your vacations.",
     "namePlaceholder": "How the others see you",
     "you": "you",
     "owner": "Organiser",
     "unnamed": "No name",
     "invite": "Invite",
-    "inviteHint": "Everyone invited can add houses, rate and comment. The organiser marks houses as booked or eliminated.",
     "inviteTitle": "Invitation",
     "inviteText": "Send the invitation to the group: whoever taps the link goes straight to your vacation. Without the link: open HolidayVote → “I was invited” → enter the code.",
     "inviteExpires": "Valid until {{date}}",
@@ -296,7 +294,8 @@
       "invalid_recovery_code": "This recovery code is not correct.",
       "captcha": "The security check didn't work. Please try again – and if it still fails, update HolidayVote.",
       "captcha_cancelled": "Security check cancelled.",
-      "too_many_attempts": "Too many attempts. Please try again in an hour."
+      "too_many_attempts": "Too many attempts. Please try again in an hour.",
+      "not_owner": "Only the organiser can invite new people."
     }
   },
   "ugc": {
@@ -342,23 +341,23 @@
   },
   "settings": {
     "title": "Settings",
-    "localOnly": "So far your vacations are only on this phone. As soon as you invite someone or join, they are uploaded.",
+    "localOnly": "So far your vacations are only on this phone.",
     "home": "Your home",
     "homePlaceholder": "Town or address",
-    "homeHint": "For “distance from home” on the houses. Stays on this phone only.",
+    "homeHint": "For distance from home on the houses. Stays on this phone only.",
     "about": "About",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
     "support": "Help & contact",
     "imprint": "Imprint",
     "delete": "Delete my data",
-    "deleteHint": "Deletes your account, your data on the server and everything on this phone. Vacations that others are still in stay for them.",
+    "deleteHint": "Deletes your account and all data on this phone.",
     "deleteTitle": "Delete all your data?",
-    "deleteText": "Your account, your ratings and all data on this phone are deleted. Vacations that only belong to you are deleted completely. This can't be undone.",
+    "deleteText": "Your account, your ratings and all data on this phone are deleted. This can't be undone.",
     "deleteConfirm": "Delete for good",
     "deleting": "Deleting …",
     "notifications": "Notifications",
     "notificationsOn": "Notifications on",
-    "notificationsHint": "Whether you get new holiday homes in your vacations by push. Off = off everywhere, for all vacations."
+    "notificationsHint": "Push for new holiday homes. Off = off everywhere."
   }
 }

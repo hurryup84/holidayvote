@@ -8,7 +8,6 @@ import {
   IonLabel,
   IonList,
   IonListHeader,
-  IonNote,
   IonPage,
   IonSpinner,
   IonTitle,
@@ -115,9 +114,12 @@ export function SettingsPage() {
       </IonHeader>
       <IonContent>
         <IonList inset>
-          <IonItem button detail onClick={editName}>
-            <IonLabel>{t('sharing.yourName')}</IonLabel>
-            <IonNote slot="end">{myName || '–'}</IonNote>
+          <IonItem button detail lines="none" onClick={editName} data-testid="my-name">
+            <IonLabel className="ion-text-wrap">
+              <div className="my-name-label">{t('sharing.yourName')}</div>
+              <div className={myName ? 'my-name' : 'my-name empty'}>{myName || t('sharing.namePlaceholder')}</div>
+              <div className="my-name-hint">{t('sharing.yourNameHint')}</div>
+            </IonLabel>
           </IonItem>
           {online ? (
             <IonItem lines="none">

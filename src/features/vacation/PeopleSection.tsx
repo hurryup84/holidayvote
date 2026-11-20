@@ -1,5 +1,5 @@
-import { IonBadge, IonIcon, IonItem, IonLabel, IonList, IonListHeader, useIonAlert, useIonRouter, useIonToast } from '@ionic/react';
-import { cloudOfflineOutline, personAddOutline } from 'ionicons/icons';
+import { IonChip, IonIcon, IonLabel, useIonAlert, useIonRouter, useIonToast } from '@ionic/react';
+import { cloudOfflineOutline, personOutline, ribbonOutline } from 'ionicons/icons';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../app/AppContext';
 import { useChainedSheet } from '../../components/useChainedSheet';
@@ -8,18 +8,8 @@ import type { ReportReason } from '../../data/sync/account';
 import type { Member, Vacation } from '../../domain/models';
 import { sharingErrorText } from '../sharing/errors';
 
-/** "People" section: members list + invite + member actions (report / block / remove). */
-export function PeopleSection({
-  vacation,
-  members,
-  iAmOwner,
-  onInvite,
-}: {
-  vacation: Vacation;
-  members: Member[];
-  iAmOwner: boolean;
-  onInvite(): void;
-}) {
+/** People of the vacation as chips; tapping someone else opens report / block / remove. */
+export function PeopleSection({ vacation, members, iAmOwner }: { vacation: Vacation; members: Member[]; iAmOwner: boolean }) {
   const { t } = useTranslation();
   const { session, account, accountState } = useApp();
   const router = useIonRouter();
@@ -47,12 +37,13 @@ export function PeopleSection({
         {
           text: t('ugc.reportMember'),
           handler: then(() =>
-            reportReasons((reason) =>
-              void account.report(vacation.id, { type: 'member', id: m.userId }, reason).then(
-                () => say(t('ugc.reported')),
-                (e) => say(sharingErrorText(e), 'danger'),
-              ),
-            ),
+            reportReasons(
+              (reason) =>
+                void account.report(vacation.id, { type: 'member', id: m.userId }, reason).then(
+                  () => say(t('ugc.reported')),
+                  (e) => say(sharingErrorText(e), 'danger')
+                )
+            )
           ),
         },
         {
@@ -73,7 +64,7 @@ export function PeopleSection({
                         say(t('ugc.blocked'));
                         if (!iAmOwner) router.push('/vacations', 'root');
                       },
-                      (e) => say(sharingErrorText(e), 'danger'),
+                      (e) => say(sharingErrorText(e), 'danger')
                     ),
                 },
               ],
@@ -105,32 +96,26 @@ export function PeopleSection({
 
   return (
     <>
+      <div className="chip-row people-row" aria-label={t('vacation.people', { count: members.length })}>
+        {members.map((m) => {
+          const other = m.userId !== me && onServer === true;
+          return (
+            <IonChip key={m.userId} outline={m.userId !== me} onClick={() => other && memberActions(m)}>
+              <IonIcon icon={m.role === 'owner' ? ribbonOutline : personOutline} />
+              <IonLabel>
+                {m.name || t('sharing.unnamed')}
+                {m.userId === me && ` (${t('sharing.you')})`}
+                {m.role === 'owner' && ` · ${t('sharing.owner')}`}
+              </IonLabel>
+            </IonChip>
+          );
+        })}
+      </div>
       {onServer === false && (
         <p className="local-note">
           <IonIcon icon={cloudOfflineOutline} /> {t('vacation.onlyHere')}
         </p>
       )}
-      <IonList inset>
-        <IonListHeader>{t('vacation.people', { count: members.length })}</IonListHeader>
-        {members.map((m) => (
-          <IonItem key={m.userId} button={m.userId !== me && onServer === true} detail={false} onClick={() => m.userId !== me && onServer && memberActions(m)}>
-            <IonLabel>
-              {m.name || t('sharing.unnamed')}
-              {m.userId === me && <span className="muted"> ({t('sharing.you')})</span>}
-            </IonLabel>
-            {m.role === 'owner' && (
-              <IonBadge color="medium" slot="end">
-                {t('sharing.owner')}
-              </IonBadge>
-            )}
-          </IonItem>
-        ))}
-        <IonItem button detail={false} onClick={onInvite}>
-          <IonIcon slot="start" icon={personAddOutline} color="primary" />
-          <IonLabel color="primary">{t('sharing.invite')}</IonLabel>
-        </IonItem>
-      </IonList>
-      <p className="list-footer">{t('sharing.inviteHint')}</p>
     </>
   );
 }

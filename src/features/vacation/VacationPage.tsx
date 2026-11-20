@@ -17,9 +17,11 @@ import {
   IonSegmentButton,
   IonTitle,
   IonToolbar,
+  useIonAlert,
   useIonRouter,
+  useIonToast,
 } from '@ionic/react';
-import { add, calendarOutline, peopleOutline, homeOutline, locationOutline, mapOutline, personAddOutline } from 'ionicons/icons';
+import { add, calendarOutline, ellipsisHorizontal, homeOutline, locationOutline, mapOutline, personAddOutline } from 'ionicons/icons';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
@@ -32,18 +34,19 @@ import type { PropertyWithStats } from '../../domain/models';
 import { haversineKm } from '../../domain/services/geo';
 import { rankProperties, sortProperties, type SortKey } from '../../domain/services/ranking';
 import { matchesSearch } from '../../domain/services/search';
+import { useChainedSheet } from '../../components/useChainedSheet';
+import { sharingErrorText } from '../sharing/errors';
 import { useSharing } from '../sharing/useSharing';
-import { VacationEditModal } from '../vacations/VacationEditModal';
 import { MapView } from './MapView';
 import { PeopleSection } from './PeopleSection';
 import { PropertyCard } from './PropertyCard';
 import { PropertyEditModal } from './PropertyEditModal';
-import { VacationSettings } from './VacationSettings';
+import { VacationEditor } from './VacationEditor';
 import './vacation.css';
 
-type Tab = 'houses' | 'map' | 'more';
+type Tab = 'houses' | 'map';
 
-/** One vacation: the ranked houses, the map, and more (people, settings, house details). */
+/** One vacation: people + ranked houses, and the map. Owner: invite, edit inline, delete; everyone: leave. */
 export function VacationPage() {
   const { id = '' } = useParams();
   const { t } = useTranslation();
@@ -54,9 +57,12 @@ export function VacationPage() {
   const [sort, setSort] = useState<SortKey>('rank');
   const [adding, setAdding] = useState(false);
   const [editingProperty, setEditingProperty] = useState<string | null>(null);
-  const [editingVacation, setEditingVacation] = useState(false);
   const [showEliminated, setShowEliminated] = useState(false);
   const [query, setQuery] = useState('');
+  const [editingVacation, setEditingVacation] = useState(false);
+  const [alert] = useIonAlert();
+  const [toast] = useIonToast();
+  const { sheet, then } = useChainedSheet();
 
   const { data: vacation } = useLiveQuery(() => repos.vacations.get(id), ['vacations'], [repos, id]);
   const { data: members } = useLiveQuery(() => repos.vacations.members(id), VACATION_TABLES, [repos, id]);
@@ -77,7 +83,11 @@ export function VacationPage() {
     return m;
   }, [houses]);
   const visible = useMemo(() => {
-    const list = sortProperties((houses ?? []).filter((h) => matchesSearch(h, query)), sort, distance);
+    const list = sortProperties(
+      (houses ?? []).filter((h) => matchesSearch(h, query)),
+      sort,
+      distance
+    );
     const booked = list.filter((h) => h.status === 'booked');
     const active = list.filter((h) => h.status === 'active');
     const out = list.filter((h) => h.status === 'eliminated');
@@ -90,6 +100,48 @@ export function VacationPage() {
   if (!vacation) return <IonPage />;
   const n = nights(vacation.startDate, vacation.endDate);
   const openHouse = (pid: string) => router.push(`/vacations/${id}/houses/${pid}`);
+  const invite = () => sharing.createInvite(id, vacation.name);
+  const backToList = () => router.push('/vacations', 'root');
+  const failed = (e: unknown) => void toast({ message: sharingErrorText(e), duration: 3000, position: 'top', color: 'danger' });
+
+  const confirmLeave = () =>
+    void alert({
+      header: t('vacation.leaveTitle', { name: vacation.name }),
+      message: iAmOwner ? t('vacation.leaveTextOwner') : t('vacation.leaveText'),
+      buttons: [
+        { text: t('common.cancel'), role: 'cancel' },
+        { text: t('vacation.leave'), role: 'destructive', handler: () => void account.leaveVacation(id).then(backToList, failed) },
+      ],
+    });
+  const confirmDelete = () =>
+    void alert({
+      header: t('vacation.deleteTitle', { name: vacation.name }),
+      message: people > 1 ? t('vacation.deleteTextShared') : t('vacation.deleteText'),
+      buttons: [
+        { text: t('common.cancel'), role: 'cancel' },
+        { text: t('common.delete'), role: 'destructive', handler: () => void account.deleteVacation(id).then(backToList, failed) },
+      ],
+    });
+  const menu = () =>
+    void sheet({
+      header: vacation.name,
+      buttons: [
+        ...(iAmOwner
+          ? [
+              {
+                text: t('vacation.edit'),
+                handler: () => {
+                  setTab('houses');
+                  setEditingVacation(true);
+                },
+              },
+            ]
+          : []),
+        ...(people > 1 ? [{ text: t('vacation.leave'), role: 'destructive', handler: then(confirmLeave) }] : []),
+        ...(iAmOwner ? [{ text: t('vacation.delete'), role: 'destructive', handler: then(confirmDelete) }] : []),
+        { text: t('common.cancel'), role: 'cancel' },
+      ],
+    });
 
   return (
     <IonPage>
@@ -100,8 +152,13 @@ export function VacationPage() {
           </IonButtons>
           <IonTitle>{vacation.name}</IonTitle>
           <IonButtons slot="end">
-            <IonButton onClick={() => sharing.createInvite(id, vacation.name)} aria-label={t('sharing.invite')}>
-              <IonIcon slot="icon-only" icon={personAddOutline} />
+            {iAmOwner && (
+              <IonButton onClick={invite} aria-label={t('sharing.invite')}>
+                <IonIcon slot="icon-only" icon={personAddOutline} />
+              </IonButton>
+            )}
+            <IonButton onClick={menu} aria-label={t('vacation.menu')}>
+              <IonIcon slot="icon-only" icon={ellipsisHorizontal} />
             </IonButton>
           </IonButtons>
         </IonToolbar>
@@ -115,10 +172,6 @@ export function VacationPage() {
               <IonIcon icon={mapOutline} />
               <IonLabel>{t('vacation.tabs.map')}</IonLabel>
             </IonSegmentButton>
-            <IonSegmentButton value="more">
-              <IonIcon icon={peopleOutline} />
-              <IonLabel>{t('vacation.tabs.more')}</IonLabel>
-            </IonSegmentButton>
           </IonSegment>
         </IonToolbar>
       </IonHeader>
@@ -131,20 +184,25 @@ export function VacationPage() {
 
         {tab === 'houses' && (
           <>
-            <div className="vacation-head">
-              {vacation.destination && (
-                <span>
-                  <IonIcon icon={locationOutline} /> {vacation.destination}
-                </span>
-              )}
-              {(vacation.startDate || vacation.endDate) && (
-                <span>
-                  <IonIcon icon={calendarOutline} /> {fmtDateRange(vacation.startDate, vacation.endDate)}
-                  {n ? ` · ${t('vacation.nights', { count: n })}` : ''}
-                </span>
-              )}
-              {vacation.description && <p className="pre-wrap">{vacation.description}</p>}
-            </div>
+            {editingVacation && iAmOwner ? (
+              <VacationEditor vacation={vacation} onDone={() => setEditingVacation(false)} />
+            ) : (
+              <div className="vacation-head">
+                {vacation.destination && (
+                  <span>
+                    <IonIcon icon={locationOutline} /> {vacation.destination}
+                  </span>
+                )}
+                {(vacation.startDate || vacation.endDate) && (
+                  <span>
+                    <IonIcon icon={calendarOutline} /> {fmtDateRange(vacation.startDate, vacation.endDate)}
+                    {n ? ` · ${t('vacation.nights', { count: n })}` : ''}
+                  </span>
+                )}
+                {vacation.description && <p className="pre-wrap">{vacation.description}</p>}
+              </div>
+            )}
+            {members && <PeopleSection vacation={vacation} members={members} iAmOwner={iAmOwner} />}
 
             {(houses?.length ?? 0) > 2 && (
               <IonSearchbar
@@ -176,8 +234,8 @@ export function VacationPage() {
                   <IonIcon slot="start" icon={add} />
                   {t('property.add')}
                 </IonButton>
-                {people < 2 && (
-                  <IonButton fill="clear" onClick={() => sharing.createInvite(id, vacation.name)}>
+                {iAmOwner && people < 2 && (
+                  <IonButton fill="clear" onClick={invite}>
                     <IonIcon slot="start" icon={personAddOutline} />
                     {t('sharing.invite')}
                   </IonButton>
@@ -190,7 +248,7 @@ export function VacationPage() {
                 <PropertyCard
                   key={p.id}
                   p={p}
-                  rank={sort === 'rank' ? (ranks.get(p.id) ?? null) : null}
+                  rank={sort === 'rank' ? ranks.get(p.id) ?? null : null}
                   settings={vacation.settings}
                   distanceKm={distance(p)}
                   onOpen={() => openHouse(p.id)}
@@ -204,7 +262,15 @@ export function VacationPage() {
               )}
               {showEliminated &&
                 visible.eliminated.map((p) => (
-                  <PropertyCard key={p.id} p={p} rank={null} settings={vacation.settings} distanceKm={distance(p)} onOpen={() => openHouse(p.id)} onEdit={() => setEditingProperty(p.id)} />
+                  <PropertyCard
+                    key={p.id}
+                    p={p}
+                    rank={null}
+                    settings={vacation.settings}
+                    distanceKm={distance(p)}
+                    onOpen={() => openHouse(p.id)}
+                    onEdit={() => setEditingProperty(p.id)}
+                  />
                 ))}
             </div>
           </>
@@ -216,33 +282,6 @@ export function VacationPage() {
             {located.length === 0 && <p className="map-hint">{t('map.empty')}</p>}
           </div>
         )}
-
-        {tab === 'more' && members && (
-          <IonContent className="ion-padding">
-            <PeopleSection
-              vacation={vacation}
-              members={members}
-              iAmOwner={iAmOwner}
-              onInvite={() => sharing.createInvite(id, vacation.name)}
-            />
-            <VacationSettings
-              vacation={vacation}
-              members={members}
-              iAmOwner={iAmOwner}
-              onEdit={() => setEditingVacation(true)}
-              onLeave={() => {
-                void account.leaveVacation(id).then(() => {
-                  router.push('/vacations', 'root');
-                });
-              }}
-              onDelete={() => {
-                void account.deleteVacation(id).then(() => {
-                  router.push('/vacations', 'root');
-                });
-              }}
-            />
-          </IonContent>
-        )}
       </IonContent>
 
       <IonFab slot="fixed" vertical="bottom" horizontal="end">
@@ -251,12 +290,15 @@ export function VacationPage() {
         </IonFabButton>
       </IonFab>
 
-      <PropertyEditModal isOpen={adding || editingProperty !== null} vacationId={id} settings={vacation.settings} property={propertyToEdit} onClose={() => { setAdding(false); setEditingProperty(null); }} />
-      <VacationEditModal
-        isOpen={editingVacation}
-        initial={vacation}
-        onClose={() => setEditingVacation(false)}
-        onSave={(input) => repos.vacations.update(id, input)}
+      <PropertyEditModal
+        isOpen={adding || editingProperty !== null}
+        vacationId={id}
+        settings={vacation.settings}
+        property={propertyToEdit}
+        onClose={() => {
+          setAdding(false);
+          setEditingProperty(null);
+        }}
       />
       {sharing.ui}
     </IonPage>

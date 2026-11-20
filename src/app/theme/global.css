@@ -128,3 +128,26 @@ ion-toggle p {
   flex-wrap: wrap;
   gap: 4px;
 }
+
+/* Settings: your own name, shown big at the top. */
+.my-name-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+.my-name {
+  margin: 2px 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ion-text-color);
+}
+.my-name.empty {
+  color: var(--ion-color-medium);
+}
+.my-name-hint {
+  font-size: 0.85rem;
+  color: var(--ion-color-medium);
+}

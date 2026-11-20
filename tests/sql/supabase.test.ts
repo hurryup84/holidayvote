@@ -82,6 +82,7 @@ describe('schema + RLS', () => {
       { display_name: 'Ben' },
     ]);
     expect(await errorOf(as(C, `select accept_invite('ZZZZZZ')`))).toMatch(/invalid_code/);
+    expect(await errorOf(as(B, 'select create_invite($1)', [VAC_A]))).toMatch(/not_owner/);
   });
 
   it('members add houses; only the owner books; only owner / suggester delete', async () => {

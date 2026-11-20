@@ -93,11 +93,9 @@ test('onboarding → vacation → houses → votes → ranking → persists', as
   await expect(cards.nth(1)).toContainText('5');
   await shot(page, 'houses');
 
-  // People tab: only on this phone so far; organiser settings.
-  // force: Ionic's segment never reports "stable" to Playwright (it keeps re-measuring its indicator).
-  await page.getByRole('tab', { name: 'People' }).click({ force: true });
+  // People above the houses: only on this phone so far; the organiser's menu.
   await expect(page.getByText('only on your phone')).toBeVisible();
-  await expect(page.getByText('House details')).toBeVisible();
+  await expect(page.locator('.people-row')).toContainText('Anna (you) · Organiser');
   await shot(page, 'people');
 
   // Reload: everything is still there.
@@ -148,4 +146,74 @@ test('house cards and details show only the total price for a shared vacation', 
   await villa.click();
   await expect(page.locator('ion-item').filter({ hasText: 'Total price' })).toHaveText(/Total price\s*€2,400/);
   await expect(page.getByText('Per person', { exact: false })).toHaveCount(0);
+});
+
+test('the owner edits the vacation inline and sees their name prominently in settings', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Plan a vacation/ }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Your name', { exact: true }).fill('Anna');
+  await page.locator('ion-input', { hasText: 'Name' }).nth(1).locator('input').fill('Summer 2027');
+  await page.getByRole('button', { name: 'Create vacation', exact: true }).click();
+  await page.locator('.vacation-card', { hasText: 'Summer 2027' }).click();
+  await expect(page.getByText('No houses yet')).toBeVisible();
+
+  // Owner: invite + menu with edit and delete (no leave while alone).
+  await expect(visible(page).getByRole('button', { name: 'Invite' }).first()).toBeVisible();
+  await visible(page).getByRole('button', { name: 'Vacation options' }).click();
+  const sheet = page.locator('ion-action-sheet');
+  await expect(sheet.getByRole('button', { name: 'Delete vacation' })).toBeVisible();
+  await expect(sheet.getByRole('button', { name: 'Leave vacation' })).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Edit vacation' }).click();
+
+  const form = page.getByTestId('vacation-edit-inline');
+  await expect(form).toBeVisible();
+  await expect(page.locator('ion-modal.show-modal')).toHaveCount(0);
+  await form.locator('ion-input', { hasText: 'Destination' }).locator('input').fill('Bavaria');
+  await form.locator('ion-toggle', { hasText: 'Pool' }).click();
+  await form.getByRole('button', { name: 'Save' }).click();
+  await expect(form).toHaveCount(0);
+  await expect(page.locator('.vacation-head')).toContainText('Bavaria');
+
+  await page.locator('ion-tab-button[tab="settings"]').click();
+  const name = page.getByTestId('my-name').locator('.my-name');
+  await expect(name).toHaveText('Anna');
+  expect(parseFloat(await name.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThan(20);
+});
+
+test('a member who is not the organiser cannot invite or edit, but can leave', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Plan a vacation/ }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByLabel('Your name', { exact: true }).fill('Anna');
+  await page.locator('ion-input', { hasText: 'Name' }).nth(1).locator('input').fill('Summer 2027');
+  await page.getByRole('button', { name: 'Create vacation', exact: true }).click();
+  const card = page.locator('.vacation-card', { hasText: 'Summer 2027' });
+  await expect(card).toBeVisible();
+
+  // Hand the vacation to "Ben" locally, so this phone's user is a plain member.
+  await page.evaluate(async (modulePath) => {
+    const { openWebDb }: typeof import('../../src/data/db/webDb') = await import(modulePath);
+    const db = await openWebDb();
+    try {
+      await db.execute(`UPDATE vacation_members SET role = 'member'`);
+      await db.execute(
+        `INSERT INTO vacation_members (id, vacation_id, user_id, role, display_name)
+         SELECT 'test-owner', id, 'test-user', 'owner', 'Ben' FROM vacations WHERE name = ?`,
+        ['Summer 2027'],
+      );
+    } finally {
+      await db.close();
+    }
+  }, '/src/data/db/webDb.ts');
+  await page.reload();
+  await card.click();
+  await expect(page.locator('.people-row')).toContainText('Ben · Organiser');
+
+  await expect(visible(page).getByRole('button', { name: 'Invite' })).toHaveCount(0);
+  await visible(page).getByRole('button', { name: 'Vacation options' }).click();
+  const sheet = page.locator('ion-action-sheet');
+  await expect(sheet.getByRole('button', { name: 'Leave vacation' })).toBeVisible();
+  await expect(sheet.getByRole('button', { name: 'Edit vacation' })).toHaveCount(0);
+  await expect(sheet.getByRole('button', { name: 'Delete vacation' })).toHaveCount(0);
 });

@@ -87,6 +87,7 @@
   "vacation": {
     "new": "Neuer Urlaub",
     "edit": "Urlaub bearbeiten",
+    "menu": "Mehr zum Urlaub",
     "name": "Name",
     "namePlaceholder": "z. B. Sommer 2027",
     "destination": "Reiseziel",
@@ -101,11 +102,8 @@
     "nights_other": "{{count}} Nächte",
     "tabs": {
       "houses": "Häuser",
-      "map": "Karte",
-      "people": "Personen",
-      "more": "und mehr"
+      "map": "Karte"
     },
-    "settings": "Einstellungen",
     "emptyTitle": "Noch keine Häuser",
     "emptyText": "Füg den Link zu einem Ferienhaus ein – und lade die anderen ein, damit alle mitbewerten.",
     "unrated_one": "{{count}} Haus hast du noch nicht bewertet.",
@@ -251,12 +249,12 @@
   },
   "sharing": {
     "yourName": "Dein Name",
+    "yourNameHint": "Wird anderen in den Urlauben angezeigt.",
     "namePlaceholder": "So sehen dich die anderen",
     "you": "du",
     "owner": "Organisation",
     "unnamed": "Ohne Namen",
     "invite": "Einladen",
-    "inviteHint": "Alle, die eingeladen sind, können Häuser hinzufügen, bewerten und kommentieren. Buchen und Ausscheiden markiert die Organisation.",
     "inviteTitle": "Einladung",
     "inviteText": "Schick die Einladung an die Gruppe: Wer den Link antippt, landet direkt in eurem Urlaub. Ohne Link: HolidayVote öffnen → „Ich wurde eingeladen“ → Code eingeben.",
     "inviteExpires": "Gültig bis {{date}}",
@@ -296,7 +294,8 @@
       "invalid_recovery_code": "Dieser Wiederherstellungs-Code stimmt nicht.",
       "captcha": "Die Sicherheitsprüfung hat nicht geklappt. Bitte noch einmal versuchen – und falls es wieder nicht klappt, HolidayVote aktualisieren.",
       "captcha_cancelled": "Sicherheitsprüfung abgebrochen.",
-      "too_many_attempts": "Zu viele Versuche. Bitte in einer Stunde noch einmal."
+      "too_many_attempts": "Zu viele Versuche. Bitte in einer Stunde noch einmal.",
+      "not_owner": "Nur die Organisation kann neue Personen einladen."
     }
   },
   "ugc": {
@@ -342,23 +341,23 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "localOnly": "Deine Urlaube sind bisher nur auf diesem Handy. Sobald du jemanden einlädst oder beitrittst, werden sie übertragen.",
+    "localOnly": "Deine Urlaube sind bisher nur auf diesem Handy.",
     "home": "Dein Zuhause",
     "homePlaceholder": "Ort oder Adresse",
-    "homeHint": "Für „Entfernung von zu Hause“ bei den Häusern. Bleibt nur auf diesem Handy.",
+    "homeHint": "Für die Entfernung von zu Hause. Bleibt auf diesem Handy.",
     "about": "Info",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen",
     "support": "Hilfe & Kontakt",
     "imprint": "Impressum",
     "delete": "Meine Daten löschen",
-    "deleteHint": "Löscht dein Konto, deine Daten auf dem Server und alles auf diesem Handy. Urlaube, in denen noch andere sind, bleiben für sie bestehen.",
+    "deleteHint": "Löscht dein Konto und alle Daten auf diesem Handy.",
     "deleteTitle": "Alle deine Daten löschen?",
-    "deleteText": "Dein Konto, deine Bewertungen und alle Daten auf diesem Handy werden gelöscht. Urlaube, die nur dir gehören, werden ganz gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteText": "Dein Konto, deine Bewertungen und alle Daten auf diesem Handy werden gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Endgültig löschen",
     "deleting": "Wird gelöscht …",
     "notifications": "Benachrichtigungen",
     "notificationsOn": "Benachrichtigungen eingeschaltet",
-    "notificationsHint": "Ob du neue Ferienhäuser in deinen Urlauben per Push bekommst. Aus = überall aus, auch für alle Urlaube."
+    "notificationsHint": "Push für neue Ferienhäuser. Aus = überall aus."
   }
 }

@@ -309,3 +309,12 @@
 .avatar-grid button.on {
   border-color: var(--ion-color-primary);
 }
+.vacation-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: -8px 16px 16px;
+}
+.people-row {
+  padding: 0 12px 4px;
+}
