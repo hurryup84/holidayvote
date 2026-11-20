@@ -263,3 +263,7 @@ select public.moderate_report('<report-uuid>', 'dismiss');   -- or 'remove' / 'b
 ```
 
 The previous Next.js web version of this app (magic-link login, Vercel) is in the git history before this rewrite.
+
+
+Regerneate Marketing images:
+node assets/src/store-graphics.mjs
