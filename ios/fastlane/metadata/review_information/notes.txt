@@ -1,5 +1,5 @@
 1. SCREEN RECORDING
-Attached (App Review Information → Attachment), recorded on a physical iPhone with the latest iOS. It starts with launching the app and shows: creating a vacation, adding holiday homes by link (with the live preview), rating, favourite and veto, comments, the ranking, the map, sharing (invite, join with a code), reporting content and a member, blocking a member, and "Delete my data" (account deletion). There is no registration and no login.
+Attached (App Review Information → Attachment), recorded on a physical iPhone with the latest iOS. It starts with launching the app and shows: creating a vacation, adding holiday homes by link , rating, favourite and veto, comments, the ranking, the map, sharing (invite, join with a code), reporting content and a member, blocking a member, and "Delete my data" (account deletion). There is no registration and no login.
 
 2. PURPOSE AND AUDIENCE
 HolidayVote helps friends or a family choose a holiday home together. Problem: everyone sends links to holiday homes (Airbnb, Booking.com, Vrbo …) into a group chat, and nobody keeps track of who liked which house. The organiser creates a vacation (name, destination, dates) and invites the others with a code or link. Everyone adds links (the app shows a live preview; only the link is stored), rates the houses with 1–5 stars, sets one favourite and one veto, and comments. A ranking shows the group's top picks, with total prices and a map. The organiser marks the house that was booked.
@@ -31,6 +31,6 @@ The app works the same in all regions. The interface is in English and German an
 Not applicable: no regulated industry, no booking or payment in the app, no licensed third-party content. Links are added by the users; listing pictures are only shown as a preview of the linked page and cached on the user's device; they are never uploaded to our server.
 
 OTHER
-- No camera, no photo library, no location, no notifications.
+- No camera, no photo library, no location,
 - The app is free, without in-app purchases.
 - Runs on iPhone and iPad.
