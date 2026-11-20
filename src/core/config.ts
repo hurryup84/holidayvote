@@ -1,6 +1,6 @@
 /** App-wide constants. Store IDs are filled in once the store listings exist. */
 export const APP_CONFIG = {
-  appName: 'HolidayVote',
+  appName: 'Holiday',
   websiteUrl: 'https://holidayvote.support-moidev.workers.dev',
   get privacyUrl() {
     return `${this.websiteUrl}/datenschutz`;

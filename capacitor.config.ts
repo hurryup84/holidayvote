@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.moidev.holidayvote',
-  appName: 'HolidayVote',
+  appName: 'Holiday',
   webDir: 'dist',
   // ⚠ Add every new plugin here too, otherwise Android doesn't get it.
   android: {
