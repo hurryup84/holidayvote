@@ -17,7 +17,7 @@ import {
   useIonLoading,
   useIonToast,
 } from '@ionic/react';
-import { bugOutline, cloudDoneOutline, cloudOfflineOutline, homeOutline, phonePortraitOutline, syncOutline, trashOutline } from 'ionicons/icons';
+import { bugOutline, cloudDoneOutline, cloudOfflineOutline, homeOutline, phonePortraitOutline, shareSocialOutline, starOutline, syncOutline, trashOutline } from 'ionicons/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from '../../app/AppContext';
@@ -26,6 +26,8 @@ import { fmtShort } from '../../core/format';
 import { useLiveQuery } from '../../data/db/DbContext';
 import { openUrl } from '../../native/browser';
 import { geocode } from '../../native/geocode';
+import { rateApp } from '../../native/review';
+import { shareText } from '../../native/share';
 import { sharingErrorText } from '../sharing/errors';
 import { RecoveryCard } from './RecoveryCard';
 
@@ -72,6 +74,11 @@ export function SettingsPage() {
       icon: cloudDoneOutline,
       text: s.lastSyncedAt ? t('sharing.syncedAt', { date: fmtShort(s.lastSyncedAt.slice(0, 10)), time: new Date(s.lastSyncedAt).toTimeString().slice(0, 5) }) : t('sharing.synced'),
     };
+  };
+
+  const shareApp = async () => {
+    const r = await shareText({ title: t('settings.shareTitle'), text: t('settings.shareText'), url: APP_CONFIG.websiteUrl });
+    if (r === 'copied') void toast({ message: t('settings.linkCopied'), duration: 2000, position: 'top' });
   };
 
   const deleteAll = () =>
@@ -182,6 +189,14 @@ export function SettingsPage() {
 
         <IonList inset>
           <IonListHeader>{t('settings.about')}</IonListHeader>
+          <IonItem button detail={false} onClick={() => void shareApp()}>
+            <IonIcon slot="start" icon={shareSocialOutline} color="primary" />
+            <IonLabel>{t('settings.shareApp')}</IonLabel>
+          </IonItem>
+          <IonItem button detail={false} onClick={() => void rateApp(true)}>
+            <IonIcon slot="start" icon={starOutline} color="primary" />
+            <IonLabel>{t('settings.rateApp')}</IonLabel>
+          </IonItem>
           {link(t('settings.privacy'), APP_CONFIG.privacyUrl)}
           {link(t('settings.terms'), APP_CONFIG.termsUrl)}
           {link(t('settings.support'), APP_CONFIG.supportUrl)}

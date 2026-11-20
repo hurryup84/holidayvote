@@ -15,7 +15,7 @@ export const APP_CONFIG = {
   termsVersion: '2026-11',
   imprintUrl: 'https://moidev.support-moidev.workers.dev/impressum',
   /** App Store numeric ID – TODO once the app exists in App Store Connect. */
-  appStoreId: '',
+  appStoreId: '6834720826',
   playStoreId: 'com.moidev.holidayvote',
   /** Map tiles (OpenStreetMap). Attribution is shown on the map. */
   tileUrl: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',

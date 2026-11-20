@@ -358,6 +358,10 @@
     "deleting": "Wird gelöscht …",
     "notifications": "Benachrichtigungen",
     "notificationsOn": "Benachrichtigungen eingeschaltet",
-    "notificationsHint": "Push für neue Ferienhäuser. Aus = überall aus."
+    "notificationsHint": "Push für neue Ferienhäuser. Aus = überall aus.",
+    "shareApp": "Holiday weiterempfehlen",
+    "rateApp": "Holiday bewerten",
+    "shareTitle": "Holiday",
+    "shareText": "Gemeinsam das perfekte Ferienhaus finden – Links sammeln, bewerten, entscheiden."
   }
 }

@@ -358,6 +358,10 @@
     "deleting": "Deleting …",
     "notifications": "Notifications",
     "notificationsOn": "Notifications on",
-    "notificationsHint": "Push for new holiday homes. Off = off everywhere."
+    "notificationsHint": "Push for new holiday homes. Off = off everywhere.",
+    "shareApp": "Recommend Holiday",
+    "rateApp": "Rate Holiday",
+    "shareTitle": "Holiday",
+    "shareText": "Find the perfect holiday home together – collect links, rate them, decide as a group."
   }
 }
