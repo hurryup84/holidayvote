@@ -42,10 +42,16 @@ footer a { color: var(--muted); margin-right: 14px; }
 /* Nur eine Sprache sichtbar: die englische Zeile wie die deutsche zeigen (nicht als kleinere Zweitzeile) */
 html[data-lang] .promises li span[lang="en"] { display: inline; color: inherit; font-size: inherit; }
 .stores { display: grid; gap: 10px; margin-bottom: 26px; }
-.stores a, .stores .soon { display: block; padding: 14px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
-/* Noch nicht im Store: gleiche Form, aber zurückgenommen und nicht anklickbar */
-.stores .soon { background: transparent; color: var(--muted); border: 1.5px dashed var(--line); font-weight: 600; }
-.stores .soon small { display: block; font-weight: 500; font-size: 0.85rem; }
+.stores a { display: block; padding: 14px; border-radius: 16px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.stores .disabled-link { background: var(--card); color: var(--muted); border: 1px solid var(--line); cursor: not-allowed; }
+.stores .disabled-link:hover { background: var(--card); color: var(--muted); }
+.test-note { margin-top: 30px; padding: 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 0.95rem; }
+.test-note p { margin: 0 0 12px; color: var(--ink); }
+.test-form { display: flex; gap: 8px; }
+.test-form input { flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-size: 1rem; }
+.test-form button { padding: 10px 18px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.test-form button:hover { opacity: 0.9; }
+.test-note-small { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
 .home footer { border: 0; margin-top: 8px; }
 .home footer a { color: var(--ink); margin: 0 8px; }
 
