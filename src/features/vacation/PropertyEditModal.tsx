@@ -373,7 +373,7 @@ export function PropertyEditModal({
           </p>
         )}
 
-        {url && (
+        {url && (preview?.imageSrc || loadingPreview) && (
           <div className="edit-preview">
             <PreviewImage url={url} avatar={form.avatar} />
             {loadingPreview && (
@@ -383,9 +383,6 @@ export function PropertyEditModal({
             )}
           </div>
         )}
-        {preview?.imageSrc === null && previewFailed && (
-          <p className="list-footer">{t('property.addPictureManually')}</p>
-        )}
         {preview?.siteName && (
           <p className="list-footer from-listing"><em>{t('property.fromListing', { site: preview.siteName })}</em></p>
         )}
@@ -393,9 +390,15 @@ export function PropertyEditModal({
 
         {url && preview && !property && (
           <div className="preview-temporary" role="note">
-            <p>{t('property.previewTemporary')}</p>
-            {preview.title && <p><strong>{preview.title}</strong></p>}
-            {preview.description && <p className="listing-text">{preview.description}</p>}
+            {preview.title || preview.description ? (
+              <>
+                <p>{t('property.previewTemporary')}</p>
+                {preview.title && <p><strong>{preview.title}</strong></p>}
+                {preview.description && <p className="listing-text">{preview.description}</p>}
+              </>
+            ) : (
+              <p>{t('property.previewTemporaryNoInfo')}</p>
+            )}
           </div>
         )}
 

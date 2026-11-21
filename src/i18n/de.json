@@ -203,7 +203,7 @@
     "previewRefreshFailed": "Die Seite gibt gerade keine Vorschau her – die bisherige bleibt.",
     "fromListing": "Laut {{site}}",
     "previewTemporary": "Dieser Text kommt von der Anbieter-Seite und wird nicht gespeichert. Übernehme selbst, was relevant ist, in Titel und Beschreibung.",
-    "addPictureManually": "Kein Bild von der Anbieter-Seite sichtbar? Du kannst ein eigenes Foto hinzufügen (Galerie oder Kamera).",
+    "previewTemporaryNoInfo": "Die Anbieter-Seite hat keine Vorschau-Informationen geliefert. Trag Titel und Beschreibung bitte selbst ein.",
     "sharedPickVacation": "Zu einem Urlaub hinzufügen",
     "sharedPickVacationHint": "Wähle den Urlaub, zu dem das geteilte Ferienhaus hinzugefügt werden soll.",
     "sharedNoVacations": "Du hast noch keinen Urlaub. Lege zuerst einen an.",
