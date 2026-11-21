@@ -55,3 +55,4 @@ vendor/*
 .bundle/config
 Gemfile.lock
 android_tester
+ios/fastlane/review/holidayVote.mp4
