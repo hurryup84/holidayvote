@@ -48,7 +48,7 @@ for (const [name, content] of Object.entries(derived)) writeFileSync(join(here, 
 // ---------- graphics with text (link preview, Play feature graphic) ----------
 const TEXT = {
   'de-DE': {
-    tagline: 'Das Ferienhaus gemeinsam aussuchen',
+    tagline: 'Euer Ferienhaus gemeinsam aussuchen',
     sub: 'Links sammeln, mit Sternen bewerten, den Favoriten küren – mit Familie und Freunden.',
     cards: [
       ['Strandhaus Düne', 5, 'fav', '4 Schlafzimmer · Pool'],
