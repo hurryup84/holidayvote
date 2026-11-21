@@ -187,7 +187,7 @@
     "saveFailed": "Das Haus konnte nicht gespeichert werden. Bitte versuche es erneut.",
     "description": "Notizen",
     "avatar": "Symbol",
-    "avatarHint": "Wird gezeigt, wenn die Seite kein Vorschaubild liefert.",
+    "avatarHint": "Wird gezeigt, wenn die Seite kein Vorschaubild liefert. Wähle eines der Kartonbilder.",
     "suggestedBy": "von {{name}}",
     "notRatedYet": "Noch nicht bewertet",
     "vetoes_one": "{{count}} Veto",

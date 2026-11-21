@@ -11,12 +11,14 @@
   justify-content: center;
   color: var(--app-placeholder-fg);
 }
-.preview-fallback span {
-  font-size: 44px;
-  line-height: 1;
+.preview-fallback img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 12px;
   opacity: 0.85;
 }
-.preview-fallback.loading span {
+.preview-fallback.loading img {
   opacity: 0.35;
   animation: preview-pulse 1.2s ease-in-out infinite;
 }

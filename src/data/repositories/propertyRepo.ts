@@ -70,6 +70,15 @@ export function propertyRepo({ db, session, clock }: RepoContext) {
       return hit ? mapProperty(hit) : null;
     },
 
+    /** Avatars already used by other houses in this vacation (excluding id), so they can't be picked twice. */
+    async usedAvatars(vacationId: string, exceptId?: string): Promise<string[]> {
+      const rows = await db.getAll<{ avatar: string | null }>(
+        'SELECT avatar FROM properties WHERE vacation_id = ? AND deleted_at IS NULL AND avatar IS NOT NULL',
+        [vacationId],
+      );
+      return rows.map((r) => r.avatar).filter((a): a is string => a !== null && a !== exceptId);
+    },
+
     async create(vacationId: string, input: PropertyInput): Promise<string> {
       const id = newId();
       const now = clock.nowIso();

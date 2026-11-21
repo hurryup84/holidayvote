@@ -187,7 +187,7 @@
     "saveFailed": "The house couldn't be saved. Please try again.",
     "description": "Notes",
     "avatar": "Icon",
-    "avatarHint": "Shown when the page provides no preview picture.",
+    "avatarHint": "Shown when the page provides no preview picture. Pick one of the carton pictures.",
     "suggestedBy": "by {{name}}",
     "notRatedYet": "Not rated yet",
     "vetoes_one": "{{count}} veto",

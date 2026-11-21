@@ -2,7 +2,7 @@ import L from 'leaflet';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { HomeLocation } from '../../app/AppContext';
-import { avatarIcon } from '../../components/houseAvatars';
+import { avatarImage } from '../../components/houseAvatars';
 import { APP_CONFIG } from '../../core/config';
 import type { PropertyWithStats } from '../../domain/models';
 
@@ -48,9 +48,9 @@ export function MapView({ houses, home, onOpen }: { houses: PropertyWithStats[];
       const marker = L.marker([h.lat, h.lng], {
         icon: L.divIcon({
           className: `map-pin status-${h.status}`,
-          html: `<span>${avatarIcon(h.avatar)}</span>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 18],
+          html: `<img src="${avatarImage(h.avatar)}" style="width:28px;height:28px;border-radius:6px" />`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 28],
         }),
         title: h.title ?? '',
       });

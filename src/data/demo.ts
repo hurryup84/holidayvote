@@ -20,9 +20,9 @@ export async function seedDemo(repos: Repos, locale: string = 'de-DE'): Promise<
       : '2 Familien, 4 Erwachsene, 3 Kinder. Gern mit Garten und nah am Strand.',
   });
   const houses = [
-    { url: 'https://www.novasol.de/ferienhaus/beispiel-1', title: en ? 'Thatched cottage with sauna' : 'Reetdachhaus mit Sauna', price: 2450, bedrooms: 4, beds: 8, bathrooms: 2, hasPool: false, avatar: 'beach', address: en ? 'Malmö, Sweden' : 'Malmö, Schweden', lat: 55.6050, lng: 13.0038 },
-    { url: 'https://www.airbnb.de/rooms/beispiel-2', title: en ? 'Beach villa with sea view' : 'Strandvilla Seeblick', price: 3100, bedrooms: 5, beds: 9, bathrooms: 3, hasPool: true, avatar: 'villa', address: 'Sellin, Rügen' , lat: 54.3753, lng: 13.6957 },
-    { url: 'https://www.fewo-direkt.de/ferienwohnung/beispiel-3', title: en ? "Captain's house on the lagoon" : 'Kapitänshaus am Bodden', price: 1980, bedrooms: 3, beds: 7, bathrooms: 1, hasPool: false, avatar: 'boat', address: 'Gingst, Rügen' },
+    { url: 'https://www.novasol.de/ferienhaus/beispiel-1', title: en ? 'Thatched cottage with sauna' : 'Reetdachhaus mit Sauna', price: 2450, bedrooms: 4, beds: 8, bathrooms: 2, hasPool: false, avatar: '02', address: en ? 'Malmö, Sweden' : 'Malmö, Schweden', lat: 55.6050, lng: 13.0038 },
+    { url: 'https://www.airbnb.de/rooms/beispiel-2', title: en ? 'Beach villa with sea view' : 'Strandvilla Seeblick', price: 3100, bedrooms: 5, beds: 9, bathrooms: 3, hasPool: true, avatar: '04', address: 'Sellin, Rügen' , lat: 54.3753, lng: 13.6957 },
+    { url: 'https://www.fewo-direkt.de/ferienwohnung/beispiel-3', title: en ? "Captain's house on the lagoon" : 'Kapitänshaus am Bodden', price: 1980, bedrooms: 3, beds: 7, bathrooms: 1, hasPool: false, avatar: '06', address: 'Gingst, Rügen' },
   ];
   const ids: string[] = [];
   for (const h of houses) {

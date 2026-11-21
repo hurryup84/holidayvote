@@ -75,7 +75,7 @@ export const SCHEMA = {
       address: 'text',
       lat: 'real',
       lng: 'real',
-      avatar: 'text', // icon key when the page has no preview picture (components/houseAvatars.ts)
+      avatar: 'text', // carton-picture key when the page has no preview picture (components/houseAvatars.ts)
       status: 'text', // active | eliminated | booked
       preview_title: 'text', // what the listing page said (OpenGraph), kept for search
       preview_description: 'text',

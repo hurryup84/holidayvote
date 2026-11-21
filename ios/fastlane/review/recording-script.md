@@ -31,11 +31,15 @@ e-mail – dismiss them on the moderation page.
 | 3 | Tab **Houses**: pause 2 s. **+ Add house** → paste a holiday-home link → preview appears (title, description, site) → enter title + total price → **Save**. | House added with preview text | 30 |
 | 4 | Open the saved house → **5 stars** → **Favourite** → write a comment → **Send**. Back. | Rating, favourite, comment | 25 |
 | 5 | Open another house → **Veto** → ranking updates (vetoed house moves down). Tab **Map**: houses with pins shown. Back. | Veto, ranking, map | 30 |
-| 6 | Tab **Settings** → **Table & family** ("Invite"). Read the intro (pause). Tick **I accept the Terms of use** (tap the link once, show the page, go back). Tap **Invite** → note the code → **Share invitation** → share sheet → close it. Back to Settings. | Terms acceptance, inviting with a code | 35 |
+| 6 | Open Vacation → **+ People in upper right corner** ("Invite"). Read the intro (pause). Tick **I accept the Terms of use** (tap the link once, show the page, go back). Tap **Invite** → note the code → **Share invitation** → share sheet → close it. Back to Settings. | Terms acceptance, inviting with a code | 35 |
 | 7 | Tab **Houses**: Demo's holiday homes with comments. Open one → **…** (top right) → **Report content** → **Objectionable or abusive** → confirmation toast (pause until readable). Back. | Reporting content, toast readable | 30 |
 | 8 | Tab **People**: tap **Demo** → **Report person** → **Objectionable or abusive** → toast. Tap **Demo** again → **Block** → read dialog → **Block**. You leave the vacation and are back at your own vacations. | Reporting and blocking a member | 30 |
 | 9 | Still on **People** → **Invite** (shows code + "Valid until …") → **Share invitation** → share sheet → close it. | Invite screen | 15 |
 | 10 | Tab **Settings** → **Delete my data** → read the dialog → **Delete for good** → app returns to "Welcome to HolidayVote". Pause 3 s. Stop the recording. | Account deletion (5.1.1(v)) | 20 |
+| 11 | Tap **Ticket** on vacation overview. Enter join code : 9QTFAD → read the dialog → **Delete for good** → app returns to "Welcome to HolidayVote". Pause 3 s. Stop the recording. | Account deletion (5.1.1(v)) | 20 |
+
+
+
 
 Total ≈ 4 min. If it runs long, cut scene 5 and the second report in scene 7. Don't cut anything else:
 those scenes are what the notes promise.

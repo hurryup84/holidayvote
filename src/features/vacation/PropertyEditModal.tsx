@@ -71,7 +71,7 @@ const empty: Form = {
   address: '',
   lat: null,
   lng: null,
-  avatar: 'house',
+  avatar: '01',
 };
 
 const str = (v: number | null) => (v === null ? '' : String(v));
@@ -115,6 +115,7 @@ export function PropertyEditModal({
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [previewFailed, setPreviewFailed] = useState(false);
   const [duplicate, setDuplicate] = useState<Property | null>(null);
+  const [usedAvatars, setUsedAvatars] = useState<string[]>([]);
   const [geocoding, setGeocoding] = useState(false);
   const [saving, setSaving] = useState(false);
   const [titleLoading, setTitleLoading] = useState(false);
@@ -149,7 +150,7 @@ export function PropertyEditModal({
           address: property.address ?? '',
           lat: property.lat,
           lng: property.lng,
-          avatar: property.avatar ?? 'house',
+          avatar: property.avatar ?? '01',
         }
       : { ...empty, url: initialPropertyUrl ?? '' }
     );
@@ -187,6 +188,11 @@ export function PropertyEditModal({
         setTitleLoading(false);
       });
     }
+
+    // Avatars already used by other houses in this vacation (greyed out, can't be picked twice).
+    void repos.properties.usedAvatars(vacationId, property?.id ?? undefined).then((avs) => {
+      setUsedAvatars(avs);
+    });
   });
 
   // Live queries can replace the property object while this house is still being edited.
@@ -462,17 +468,23 @@ export function PropertyEditModal({
             <IonLabel>{t('property.avatar')}</IonLabel>
           </IonListHeader>
           <div className="avatar-grid">
-            {HOUSE_AVATARS.map((a) => (
-              <button
-                key={a.id}
-                type="button"
-                className={form.avatar === a.id ? 'on' : ''}
-                aria-pressed={form.avatar === a.id}
-                onClick={() => setForm((f) => ({ ...f, avatar: a.id }))}
-              >
-                {a.icon}
-              </button>
-            ))}
+            {HOUSE_AVATARS.map((a) => {
+              const used = usedAvatars.includes(a.id) && (!property || property.id === undefined || a.id !== form.avatar);
+              return (
+                <button
+                  key={a.id}
+                  type="button"
+                  className={used ? 'used' : form.avatar === a.id ? 'on' : ''}
+                  aria-pressed={form.avatar === a.id}
+                  aria-disabled={used}
+                  disabled={used}
+                  onClick={used ? undefined : () => setForm((f) => ({ ...f, avatar: a.id }))}
+                >
+                  <img src={a.image} alt="" />
+                  {used && <span className="used-badge">used</span>}
+                </button>
+              );
+            })}
           </div>
         </IonList>
         <p className="list-footer">{t('property.avatarHint')}</p>
