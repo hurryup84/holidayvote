@@ -32,7 +32,8 @@ beforeAll(async () => {
     values ($1, $2, 'https://example.com/house', 'Beach house', $3)`, [HOUSE, VAC, A]);
 }, 30_000);
 beforeEach(async () => {
-  await server.asAdmin('truncate push_devices cascade');
+  await server.asAdmin('delete from push_events');
+  await server.asAdmin('truncate push_devices');
 });
 afterAll(async () => { await server?.db.close(); });
 
@@ -193,5 +194,56 @@ describe('Comment push notifications', () => {
     ]);
     const rows2 = await due();
     expect(rows2.some((d) => d.kind.startsWith('comment:'))).toBe(false);
+  });
+});
+
+describe('Member join push notifications', () => {
+  const MEMBER = '40000000-0000-7000-8000-00000000000a';
+  beforeEach(async () => {
+    await server.asAdmin('delete from push_notification_settings');
+    await server.asAdmin('delete from push_events');
+    await server.asAdmin('delete from push_sent');
+    await server.asAdmin('delete from push_devices');
+    await server.asAdmin('delete from vacations where id = $1', [VAC]);
+    await server.as(A, `insert into vacations (id, name, owner_id, created_by) values ($1, 'Summer', $2, $2)`, [VAC, A]);
+    await server.as(B, `select register_push_device('ios', $1, 'UTC', 'en')`, ['a'.repeat(64)]);
+    await server.as(A, `select register_push_device('android', $1, 'UTC', 'en')`, ['b'.repeat(64)]);
+    await server.as(B, `insert into vacation_members (id, vacation_id, user_id, role, joined_at, created_at, updated_at)
+      values ($1, $2, $3, 'member', '2026-11-17T10:00:00Z', '2026-11-17T10:00:00Z', '2026-11-17T10:00:00Z')`,
+      [MEMBER, VAC, B]);
+  });
+
+  it('creates a member push event for other vacation members', async () => {
+    const rows = await due();
+    const memberRow = rows.find((d) => d.kind.startsWith('member:'));
+    expect(memberRow).toBeDefined();
+    expect(memberRow!.title).toBe('New member');
+    expect(memberRow!.body).toBe('Ben joined "Summer".');
+    expect(memberRow!.route).toBe(`/vacations/${VAC}`);
+    // The person who joined (B) does not get notified; only A's android device does.
+    const bDeviceIds = (await server.asAdmin<{ id: string }>('select id from push_devices where user_id = $1', [B])).map(d => d.id);
+    expect(rows.some((d) => d.kind.startsWith('member:') && bDeviceIds.includes(d.device_id))).toBe(false);
+    const aDeviceIds = (await server.asAdmin<{ id: string }>('select id from push_devices where user_id = $1', [A])).map(d => d.id);
+    expect(rows.some((d) => d.kind.startsWith('member:') && aDeviceIds.includes(d.device_id))).toBe(true);
+  });
+
+  it('per-vacation setting disables member join notifications', async () => {
+    const aDevice = (await server.asAdmin<{ id: string }>('select id from push_devices where user_id = $1 and platform = $2 order by id', [A, 'android']))[0].id;
+    await server.as(A, 'select set_push_notification_setting($1, $2, false)', [aDevice, VAC]);
+    const rows = await due();
+    expect(rows.some((d) => d.kind.startsWith('member:'))).toBe(false);
+  });
+
+  it('member join events are tracked separately in sent receipts', async () => {
+    const rows = await due();
+    const memberRow = rows.find((d) => d.kind.startsWith('member:'));
+    expect(memberRow).toBeDefined();
+    // Mark this specific member event as sent - it should not come again.
+    await server.asAdmin('select push_mark_sent($1, $2, $3, $4)', [
+      memberRow!.device_id, memberRow!.kind, '2026-11-17',
+      memberRow!.platform === 'ios' ? 'sandbox' : null,
+    ]);
+    const rows2 = await due();
+    expect(rows2.some((d) => d.kind.startsWith('member:'))).toBe(false);
   });
 });
